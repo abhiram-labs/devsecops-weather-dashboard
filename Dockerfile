@@ -4,10 +4,14 @@ WORKDIR /app
 
 COPY requirements.txt .
 
-RUN python3 -m pip install -r requirements.txt
+RUN python3 -m pip install --no-cache-dir -r requirements.txt
 
-COPY app.py .
-COPY templates /app/templates/
+RUN groupadd -r appgroup && useradd -r -g appgroup appuser
+
+COPY --chown=appuser:appgroup app.py .
+COPY --chown=appuser:appgroup templates /app/templates/
+
+USER appuser
 
 EXPOSE 8000
 
