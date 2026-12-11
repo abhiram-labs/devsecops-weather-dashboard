@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   security-scan:
+    name: Security Scanning
     runs-on: ubuntu-latest
 
     steps:
@@ -44,3 +45,19 @@ jobs:
 
       - name: Dependency scan with pip-audit
         run: pip-audit -r requirements.txt
+
+  sonar-scan:
+    name: SonarQube Code Analysis
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: SonarQube scan
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          # SONAR_HOST_URL: https://sonarcloud.io
