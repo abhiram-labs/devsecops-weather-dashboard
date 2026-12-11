@@ -27,3 +27,14 @@ jobs:
         uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Install Bandit
+        run: python -m pip install bandit
+
+      - name: Scan code with Bandit
+        run: bandit -r app.py tests/
