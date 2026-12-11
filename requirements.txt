@@ -2,4 +2,4 @@ fastapi
 uvicorn
 Jinja2
 pytest
-httpx
+httpx2
