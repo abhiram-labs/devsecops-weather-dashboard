@@ -14,15 +14,15 @@ permissions:
   pull-requests: write
 
 jobs:
-  test:
+  lint-and-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Code Checkout
+      - name: Checkout code
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Secret Scan using GitLeaks
+      - name: Scan for secrets
         uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: '3.14'
 
-      - name: Install Dependencies
+      - name: Install dependencies
         run: pip install -r requirements.txt ruff
 
       - name: Lint
@@ -41,5 +41,5 @@ jobs:
       - name: Check formatting
         run: ruff format --check .
 
-      - name: Run Tests
+      - name: Run tests
         run: pytest -v
