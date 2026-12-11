@@ -1,4 +1,16 @@
+# Python cache
 __pycache__/
+*.py[cod]
+
+# Virtual environments
 .venv/
+.venv-clean/
+venv/
+
+# Pytest
 .pytest_cache/
-.env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
