@@ -7,5 +7,5 @@ client = TestClient(app)
 
 def test_home_page():
     response = client.get("/")
-    assert response.status_code == 500
+    assert response.status_code == 200
     assert "Weather Dashboard" in response.text
