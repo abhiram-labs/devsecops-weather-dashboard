@@ -77,12 +77,12 @@ jobs:
           fetch-depth: 0
 
       - name: Build Docker image
-        run: docker build -t weather-dashboard-app:${{ github.sha }} .
+        run: docker build -t ${{ vars.DOCKERHUB_USERNAME }}/weather-dashboard:${{ github.sha }} .
 
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with: 
-          image-ref: weather-dashboard-app:${{ github.sha }}
+          image-ref: ${{ vars.DOCKERHUB_USERNAME }}/weather-dashboard:${{ github.sha }}
           format: table
           exit-code: '1'
           ignore-unfixed: true
