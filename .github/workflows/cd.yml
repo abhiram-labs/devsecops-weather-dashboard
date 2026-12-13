@@ -24,9 +24,32 @@ jobs:
       - name: Deploy Application
         run: |
           cd /opt/weather-dashboard/
+
+          OLD_IMAGE=$(docker inspect --format='{{.Config.Image}}' weather-dashboard-app)
+          OLD_TAG=${OLD_IMAGE##*:}
+
           export IMAGE_TAG=${{ github.event.workflow_run.head_sha }}
           docker compose pull
           docker compose up -d
           sleep 40
           docker compose ps
-          docker inspect --format='{{.State.Health.Status}}' weather-dashboard-app | grep -q healthy
+
+          if docker inspect --format='{{.State.Health.Status}}' weather-dashboard-app | grep -qx healthy; then
+            echo "Deployment successful!"
+          else
+            echo "Deployment failed. Rolling back..."
+
+            export IMAGE_TAG=$OLD_TAG
+
+            docker compose up -d
+            sleep 40
+            docker compose ps
+
+            if docker inspect --format='{{.State.Health.Status}}' weather-dashboard-app | grep -qx healthy; then
+              echo "Rollback successful!"
+            else
+              echo "Rollback failed! Manual investigation required."
+            fi
+
+            exit 1
+          fi
