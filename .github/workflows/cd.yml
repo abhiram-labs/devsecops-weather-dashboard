@@ -47,8 +47,8 @@ jobs:
             fi
           }
 
-          export IMAGE_TAG=${{ github.event.workflow_run.head_sha }}
-
+          # export IMAGE_TAG=${{ github.event.workflow_run.head_sha }}
+          export IMAGE_TAG=invalid-test-tag
           if docker compose pull && docker compose up -d; then
             sleep 40
             docker compose ps
