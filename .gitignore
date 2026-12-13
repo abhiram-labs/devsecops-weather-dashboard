@@ -9,10 +9,12 @@ venv/
 
 # Pytest
 .pytest_cache/
+.ruff_cache/
 
 # Environment variables and secrets
 .env
 .env.*
 !.env.example
 
+# Local security scan reports
 trivy-report.json
