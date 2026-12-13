@@ -27,6 +27,6 @@ jobs:
           export IMAGE_TAG=${{ github.event.workflow_run.head_sha }}
           docker compose pull
           docker compose up -d
-          sleep 10
+          sleep 40
           docker compose ps
           docker inspect --format='{{.State.Health.Status}}' weather-dashboard-app | grep -q healthy
