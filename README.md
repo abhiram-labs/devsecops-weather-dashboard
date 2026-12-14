@@ -48,6 +48,15 @@ AWS EC2 Deployment
    v
 OWASP ZAP Baseline Scan
 ```
+## Screenshots
+
+### Weather Dashboard
+
+![Weather Dashboard](docs/images/weather-dashboard.png)
+
+### Successful CI/CD Pipeline
+
+![CI/CD Pipeline](docs/images/cicd-pipeline.png)
 
 ## Technology Stack
 
@@ -184,6 +193,10 @@ devsecops-weather-dashboard/
 │       └── cd.yml
 │
 ├── docs/
+│   ├── images/
+│   │   ├── cicd-pipeline.png
+│   │   └── weather-dashboard.png
+│   │
 │   └── security/
 │       └── zap-findings.md
 │
