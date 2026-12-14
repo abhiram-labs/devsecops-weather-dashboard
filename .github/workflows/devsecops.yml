@@ -93,6 +93,10 @@ jobs:
           ignore-unfixed: true
           vuln-type: 'os,library'
           severity: 'HIGH,CRITICAL'
+          
+      - name: Show suppressed vulnerabilities
+        run: |
+          trivy image --show-suppressed ${{ vars.DOCKERHUB_USERNAME }}/weather-dashboard:${{ github.sha }}
 
       - name: Login to Docker Hub
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
