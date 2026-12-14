@@ -354,7 +354,14 @@
                 `${location.name}, ${location.country}`;
 
             document.getElementById("date").textContent =
-                new Date(current.time).toLocaleString();
+                new Date(current.time).toLocaleString("en-US", {
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: true
+                });
 
             document.getElementById("temperature").textContent =
                 `${Math.round(current.temperature_2m)}°C`;
